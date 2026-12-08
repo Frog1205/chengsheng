@@ -1,0 +1,8 @@
+.git
+data
+agent-tools
+**/__pycache__
+.pytest_cache
+.env
+tests
+*.md

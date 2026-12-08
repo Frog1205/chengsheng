@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>澄声 · 视频配音工作室</title>
+  <meta name="description" content="给真人口播、新闻科普、产品广告和教学视频用的中文配音台。少一点 AI 味。">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@430;560;700&family=Noto+Serif+SC:wght@560;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">
+      <span class="seal" aria-hidden="true">澄</span>
+      <span>
+        <strong>澄声</strong>
+        <em>视频配音工作室</em>
+      </span>
+    </a>
+    <p class="top-note" id="engineNote">正在打开配音台…</p>
+  </header>
+
+  <main>
+    <p class="banner" id="banner" hidden></p>
+
+    <section class="presets" id="presets" aria-label="场景"></section>
+
+    <div class="workspace">
+      <section class="paper" aria-label="文稿">
+        <div class="paper-head">
+          <div>
+            <p class="eyebrow">文稿</p>
+            <h1 id="paperTitle">先把要说的话放进来</h1>
+          </div>
+          <button type="button" class="text-btn" data-action="sample">填入示例稿</button>
+        </div>
+        <label class="source-label" for="source">整篇文稿</label>
+        <textarea id="source" rows="5" placeholder="把口播稿贴在这里。一句一行，或者直接用句号分开。"></textarea>
+        <div class="toolrow">
+          <button type="button" class="btn primary" data-action="split">拆成句子</button>
+          <button type="button" class="btn ghost" data-action="pause" data-ms="400">插入 0.4 秒气口</button>
+          <button type="button" class="btn ghost" data-action="pause" data-ms="700">0.7 秒</button>
+          <span class="tag-tools" id="tagTools"></span>
+          <span class="count" id="count"></span>
+        </div>
+        <p class="hint" id="tagHint"></p>
+        <div id="segments" class="segments"></div>
+      </section>
+
+      <aside class="desk" aria-label="声线">
+        <p class="eyebrow light">声线</p>
+        <label class="desk-label" for="provider">引擎</label>
+        <select id="provider"></select>
+        <div class="voices" id="voices"></div>
+        <label class="slider" for="rate">语速 <b id="rateValue">0%</b></label>
+        <input id="rate" type="range" min="-40" max="40" step="1" value="0">
+        <label class="slider" for="pitch">音调 <b id="pitchValue">0 Hz</b></label>
+        <input id="pitch" type="range" min="-12" max="12" step="1" value="0">
+        <label class="slider" for="volume">音量 <b id="volumeValue">0%</b></label>
+        <input id="volume" type="range" min="-40" max="40" step="1" value="0">
+        <label class="desk-label" for="style">风格说明</label>
+        <textarea id="style" rows="5"></textarea>
+        <p class="hint light" id="styleHint"></p>
+        <div class="format">
+          <span>成片</span>
+          <button type="button" class="pill" data-action="format" data-format="mp3">MP3</button>
+          <button type="button" class="pill" data-action="format" data-format="wav">WAV</button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="transport" aria-label="成片">
+      <button type="button" class="btn record" id="generate" data-action="generate">生成整段配音</button>
+      <div class="player">
+        <audio id="player" controls preload="none"></audio>
+        <p id="playerMeta">生成之后可以在这里听，再下载进剪辑软件。</p>
+      </div>
+      <div class="downloads" id="downloads"></div>
+    </section>
+
+    <section class="history" aria-label="记录">
+      <div class="history-head">
+        <h2>最近的成片</h2>
+        <p>存在这台机器上，刷新还在。</p>
+      </div>
+      <div id="history"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
